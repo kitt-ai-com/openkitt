@@ -95,7 +95,7 @@ export default function DashboardPage() {
           display: 'flex', alignItems: 'center', gap: 10,
           padding: '8px 14px',
           background: 'rgba(17,17,17,0.9)',
-          borderBottom: '1px solid rgba(248,197,55,0.12)',
+          borderBottom: '1px solid rgba(var(--gold-rgb),0.12)',
         }}>
           <span style={{ fontSize: 12, color: '#555' }}>그래프 뷰</span>
           <span style={{ fontSize: 11, color: '#3a3a3a' }}>|</span>
@@ -134,14 +134,13 @@ export default function DashboardPage() {
         <div style={{
           position: 'absolute', top: 50, right: 10, zIndex: 10,
           background: 'rgba(17,17,17,0.85)',
-          border: '1px solid rgba(248,197,55,0.15)',
+          border: '1px solid rgba(var(--gold-rgb),0.15)',
           borderRadius: 6, padding: '8px 12px',
         }}>
           {[
-            ['Landscape', '#5ea85b'],
-            ['AI', '#e38b2c'],
-            ['Alex', '#d97ab5'],
-            ['Fallback', '#7c6f64'],
+            ['subject', '#f8c537'], ['resource', '#83a598'], ['concept', '#b8bb26'],
+            ['evidence', '#bdae93'], ['outcome', '#fb4934'], ['lever', '#d3869b'],
+            ['policy', '#fabd2f'], ['claim', '#fe8019'], ['community', '#8ec07c'],
           ].map(([s, c]) => (
             <div key={s} style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 3 }}>
               <div style={{ width: 8, height: 8, borderRadius: '50%', background: c }} />
@@ -171,12 +170,12 @@ export default function DashboardPage() {
         >
           <div
             style={{
-              background: '#1a1a1a', border: '1px solid rgba(248,197,55,0.3)',
+              background: '#1a1a1a', border: '1px solid rgba(var(--gold-rgb),0.3)',
               borderRadius: 8, padding: 24, width: 480, maxWidth: '90vw',
             }}
             onClick={e => e.stopPropagation()}
           >
-            <div style={{ color: '#f8c537', fontWeight: 700, marginBottom: 16 }}>데이터 인제스트</div>
+            <div style={{ color: 'var(--gold)', fontWeight: 700, marginBottom: 16 }}>데이터 인제스트</div>
             <p style={{ color: '#7c6f64', fontSize: 12, marginBottom: 16 }}>
               오른쪽 패널의 인제스트 탭을 사용하거나 여기서 빠르게 추가할 수 있어.
             </p>

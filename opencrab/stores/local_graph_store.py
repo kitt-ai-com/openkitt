@@ -298,6 +298,77 @@ class LocalGraphStore:
         return int(row[0]) if row else 0
 
     # ------------------------------------------------------------------
+    # Visualization helpers (read whole graph from SQLite)
+    # ------------------------------------------------------------------
+
+    def all_nodes(self, limit: int = 5000) -> list[dict[str, Any]]:
+        """Return every node for graph visualization (local SQLite, no Cypher)."""
+        if not self._available or not self._conn:
+            return []
+        cur = self._conn.cursor()
+        cur.execute(
+            """
+            SELECT n.node_type AS node_type,
+                   n.node_id   AS node_id,
+                   n.space_id  AS space_id,
+                   n.properties AS properties,
+                   (SELECT COUNT(*) FROM graph_edges e
+                      WHERE e.from_id = n.node_id OR e.to_id = n.node_id) AS degree
+            FROM graph_nodes n
+            LIMIT ?
+            """,
+            (limit,),
+        )
+        nodes: list[dict[str, Any]] = []
+        for row in cur.fetchall():
+            try:
+                props = json.loads(row["properties"]) if row["properties"] else {}
+            except Exception:
+                props = {}
+            clean = {k: v for k, v in props.items()
+                     if k not in ("id", "space", "node_type")}
+            nodes.append({
+                "id": row["node_id"],
+                "space": row["space_id"] or "concept",
+                "node_type": row["node_type"] or "Node",
+                "properties": clean,
+                "degree": int(row["degree"] or 0),
+            })
+        return nodes
+
+    def all_edges(self, limit: int = 20000) -> list[dict[str, Any]]:
+        """Return every edge for graph visualization (local SQLite, no Cypher)."""
+        if not self._available or not self._conn:
+            return []
+        cur = self._conn.cursor()
+        cur.execute(
+            """
+            SELECT e.from_id   AS from_id,
+                   e.to_id     AS to_id,
+                   e.relation  AS relation,
+                   nf.space_id AS from_space,
+                   nt.space_id AS to_space
+            FROM graph_edges e
+            LEFT JOIN graph_nodes nf ON nf.node_id = e.from_id
+            LEFT JOIN graph_nodes nt ON nt.node_id = e.to_id
+            LIMIT ?
+            """,
+            (limit,),
+        )
+        edges: list[dict[str, Any]] = []
+        for row in cur.fetchall():
+            if not row["from_id"] or not row["to_id"]:
+                continue
+            edges.append({
+                "from_id": row["from_id"],
+                "to_id": row["to_id"],
+                "relation": row["relation"] or "relates_to",
+                "from_space": row["from_space"] or "concept",
+                "to_space": row["to_space"] or "concept",
+            })
+        return edges
+
+    # ------------------------------------------------------------------
     # Internal helpers
     # ------------------------------------------------------------------
 

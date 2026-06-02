@@ -78,7 +78,7 @@ export default function RightPanel({ selectedNode, controls, onControlChange, ap
     <div style={{ marginBottom: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
         <span style={{ fontSize: 11, color: '#bdae93' }}>{label}</span>
-        <span style={{ fontSize: 11, color: '#f8c537', fontFamily: 'monospace' }}>
+        <span style={{ fontSize: 11, color: 'var(--gold)', fontFamily: 'monospace' }}>
           {(controls[key] as number).toFixed(2)}
         </span>
       </div>
@@ -86,7 +86,7 @@ export default function RightPanel({ selectedNode, controls, onControlChange, ap
         type="range" min={min} max={max} step={step}
         value={controls[key] as number}
         onChange={e => onControlChange({ [key]: parseFloat(e.target.value) })}
-        style={{ width: '100%', accentColor: '#f8c537', cursor: 'pointer' }}
+        style={{ width: '100%', accentColor: 'var(--gold)', cursor: 'pointer' }}
       />
     </div>
   )
@@ -94,11 +94,11 @@ export default function RightPanel({ selectedNode, controls, onControlChange, ap
   return (
     <div style={{
       width: 260, minWidth: 260, background: '#1a1a1a',
-      borderLeft: '1px solid rgba(248,197,55,0.15)',
+      borderLeft: '1px solid rgba(var(--gold-rgb),0.15)',
       display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden',
     }}>
       {/* Tabs */}
-      <div style={{ display: 'flex', borderBottom: '1px solid rgba(248,197,55,0.15)' }}>
+      <div style={{ display: 'flex', borderBottom: '1px solid rgba(var(--gold-rgb),0.15)' }}>
         {(['detail','query','ingest'] as const).map(t => (
           <button key={t} className={`tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}
             style={{ flex: 1, fontSize: 11 }}>
@@ -165,7 +165,7 @@ export default function RightPanel({ selectedNode, controls, onControlChange, ap
                   background: '#1f1f1f', borderRadius: 4,
                   border: '1px solid #2e2e2e', fontSize: 11,
                 }}>
-                  <div style={{ color: '#f8c537', marginBottom: 2 }}>{r.node_id ?? '—'}</div>
+                  <div style={{ color: 'var(--gold)', marginBottom: 2 }}>{r.node_id ?? '—'}</div>
                   <div style={{ color: '#bdae93', fontSize: 10, marginBottom: 4 }}>{r.text?.slice(0, 100)}…</div>
                   <div style={{ color: '#555', fontSize: 10 }}>score: {r.score?.toFixed(3)}</div>
                 </div>

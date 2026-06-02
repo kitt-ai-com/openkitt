@@ -756,6 +756,11 @@ def list_nodes(
 ) -> dict[str, Any]:
     """Return all nodes for graph visualization."""
     try:
+        # Local SQLite stores expose all_nodes(); Neo4j falls back to Cypher.
+        if hasattr(ctx.graph, "all_nodes"):
+            nodes = ctx.graph.all_nodes()
+            return {"nodes": nodes, "total": len(nodes)}
+
         raw = ctx.graph.run_query(
             "MATCH (n) OPTIONAL MATCH (n)-[r]-() "
             "RETURN n.id AS id, n.space AS space, n.node_type AS node_type, "
@@ -789,6 +794,11 @@ def list_edges(
 ) -> dict[str, Any]:
     """Return all edges for graph visualization."""
     try:
+        # Local SQLite stores expose all_edges(); Neo4j falls back to Cypher.
+        if hasattr(ctx.graph, "all_edges"):
+            edges = ctx.graph.all_edges()
+            return {"edges": edges, "total": len(edges)}
+
         raw = ctx.graph.run_query(
             "MATCH (a)-[r]->(b) "
             "RETURN a.id AS from_id, b.id AS to_id, type(r) AS relation, "

@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { OcNode } from '../lib/api'
+import { brand } from '../lib/brand'
 
 const PARA_FOLDERS = [
   { key: '00_Inbox',     label: '00_Inbox',     icon: '📥' },
@@ -58,14 +59,15 @@ export default function FileExplorer({
   return (
     <div style={{
       width: 260, minWidth: 260, background: '#1a1a1a',
-      borderRight: '1px solid rgba(248,197,55,0.15)',
+      borderRight: '1px solid rgba(var(--gold-rgb),0.15)',
       display: 'flex', flexDirection: 'column', height: '100%', overflow: 'hidden',
     }}>
       {/* Header */}
-      <div style={{ padding: '12px 14px 8px', borderBottom: '1px solid rgba(248,197,55,0.15)' }}>
+      <div style={{ padding: '12px 14px 8px', borderBottom: '1px solid rgba(var(--gold-rgb),0.15)' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-          <span style={{ color: '#f8c537', fontWeight: 700, fontSize: 13, letterSpacing: '0.05em' }}>
-            OPENCRAB
+          <span style={{ color: 'var(--gold)', fontWeight: 700, fontSize: 13, letterSpacing: '0.05em', display: 'flex', alignItems: 'center', gap: 6 }}>
+            <span style={{ fontSize: 15 }}>{brand.logoEmoji}</span>
+            {brand.short}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
             <div style={{
@@ -97,7 +99,7 @@ export default function FileExplorer({
       </div>
 
       {/* Ingest button */}
-      <div style={{ padding: '8px 14px', borderBottom: '1px solid rgba(248,197,55,0.12)' }}>
+      <div style={{ padding: '8px 14px', borderBottom: '1px solid rgba(var(--gold-rgb),0.12)' }}>
         <button className="btn-gold" style={{ width: '100%', fontSize: 12 }} onClick={onIngestClick}>
           + 인제스트
         </button>
@@ -143,8 +145,8 @@ export default function FileExplorer({
                         style={{
                           display: 'flex', alignItems: 'center', gap: 6,
                           padding: '3px 14px 3px 36px', cursor: 'pointer',
-                          background: selectedId === n.id ? 'rgba(248,197,55,0.1)' : 'transparent',
-                          fontSize: 11, color: selectedId === n.id ? '#f8c537' : '#bdae93',
+                          background: selectedId === n.id ? 'rgba(var(--gold-rgb),0.1)' : 'transparent',
+                          fontSize: 11, color: selectedId === n.id ? 'var(--gold)' : '#bdae93',
                         }}
                         onMouseEnter={e => { if (selectedId !== n.id) e.currentTarget.style.background = '#252525' }}
                         onMouseLeave={e => { if (selectedId !== n.id) e.currentTarget.style.background = 'transparent' }}
@@ -166,7 +168,7 @@ export default function FileExplorer({
         })}
 
         {/* Space groups for unmatched nodes */}
-        <div style={{ margin: '8px 14px 4px', borderTop: '1px solid rgba(248,197,55,0.1)', paddingTop: 8 }}>
+        <div style={{ margin: '8px 14px 4px', borderTop: '1px solid rgba(var(--gold-rgb),0.1)', paddingTop: 8 }}>
           <div style={{ fontSize: 10, color: '#555', letterSpacing: '0.08em', marginBottom: 4 }}>ALL SPACES</div>
         </div>
         {Object.entries(spaceGroups).map(([space, snodes]) => (
@@ -194,8 +196,8 @@ export default function FileExplorer({
                 onClick={() => onNodeSelect(n.id)}
                 style={{
                   padding: '2px 14px 2px 32px', cursor: 'pointer', fontSize: 10,
-                  color: selectedId === n.id ? '#f8c537' : '#7c6f64',
-                  background: selectedId === n.id ? 'rgba(248,197,55,0.08)' : 'transparent',
+                  color: selectedId === n.id ? 'var(--gold)' : '#7c6f64',
+                  background: selectedId === n.id ? 'rgba(var(--gold-rgb),0.08)' : 'transparent',
                   overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
                 }}
               >
